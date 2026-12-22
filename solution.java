@@ -928,4 +928,32 @@ class Solution {
     }
 }
 
+class Solution {
+    public boolean isPalindrome(String s) {
+
+        String ns = s.toLowerCase();
+        String nns = "";
+
+        for(int i = 0; i < ns.length(); i++) {
+            if(Character.isLetterOrDigit(ns.charAt(i))) {
+                nns = nns + ns.charAt(i);
+            }
+        }
+
+        int first = 0;
+        int last = nns.length() - 1;
+
+        while(first < last) {
+            if(nns.charAt(first) != nns.charAt(last)) {
+                return false;
+            }
+
+            first++;
+            last--;
+        }
+
+        return true;
+    }
+}
+
 
